@@ -142,7 +142,7 @@ fn type_data_integer() {
     let i: u64 = 18446744073709551615; // Tipe data integer u64
     let j: u128 = 340282366920938463463374607431768211455; // Tipe data integer u128
     let k: isize = 9223372036854775807; // Tipe data integer isize
-    let l: usize = 18446744073709551615; // Tipe data integer usize
+    let l: usize = 18446744073709551615; // Tipe data integer usize adalah tipe data integer yang ukurannya tergantung pada arsitektur komputer yang digunakan. Pada arsitektur 64-bit, isize dan usize memiliki ukuran 64-bit, sedangkan pada arsitektur 32-bit, isize dan usize memiliki ukuran 32-bit.
     println!("Nilai dari variable a i8 adalah : {}", a);
     println!("Nilai dari variable b i16 adalah : {}", b);
     println!("Nilai dari variable c i32 adalah : {}", c);
@@ -165,4 +165,34 @@ fn type_data_floating_point() {
     let b: f64 = 3.141592653589793; // Tipe data floating-point 64-bit
     println!("Nilai dari variable a f32 adalah : {}", a);
     println!("Nilai dari variable b f64 adalah : {}", b);
+}
+
+#[test]
+fn type_number_default() {
+    // Tipe data number default pada rust adalah tipe data integer i32 dan tipe data floating-point f64. Jika kita tidak menentukan tipe data secara eksplisit, rust akan menggunakan tipe data default ini.
+    let a = 10; // Tipe data integer i32
+    let b = 3.14; // Tipe data floating-point f64
+    println!("Nilai dari variable a default i32 adalah : {}", a);
+    println!("Nilai dari variable b default f64 adalah : {}", b);
+}
+
+#[test]
+fn konversi_type_data_number() {
+    // Konversi tipe data number pada rust dapat dilakukan dengan menggunakan metode `as`. Namun, perlu diingat bahwa konversi tipe data number dapat menyebabkan kehilangan data jika nilai yang dikonversi tidak dapat ditampung oleh tipe data yang dituju.
+    let a: i32 = 10; // Tipe data integer i32
+    let b: f64 = a as f64; // Konversi tipe data integer i32 ke tipe data floating-point f64
+    println!("Nilai dari variable a i32 adalah : {}", a);
+    println!(
+        "Nilai dari variable b f64 setelah konversi dari a i32 adalah : {}",
+        b
+    );
+    println!();
+
+    let c: i32 = 2147483647; // Tipe data integer i32
+    let d: i8 = c as i8; // Konversi tipe data integer i32 ke tipe data integer i8. Ini akan menyebabkan integer overflow atau kehilangan data karena nilai dari c tidak dapat ditampung oleh tipe data i8 yang hanya dapat menyimpan nilai dari -128 hingga 127.
+    println!("Nilai dari variable c i32 adalah : {}", c);
+    println!(
+        "Nilai dari variable d i8 setelah konversi dari c i32 adalah : {}",
+        d
+    );
 }
